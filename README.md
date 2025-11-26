@@ -1,7 +1,7 @@
 AWS Terraform - CockroachDB on EC2
 ==================================
 
-## Table of Contents
+## TRS - Table of Contents
 - [Latest Changes](#latest-changes)
 - [Terraform Infrastructure](#the-terraform-script-creates-the-following-infrastructure)
 - [Variables](#variables)
