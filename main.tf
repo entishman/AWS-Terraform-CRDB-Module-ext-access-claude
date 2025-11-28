@@ -1,13 +1,20 @@
 # provider "aws" {
 #   region = var.aws_region_01
 # }
+# this will provide a list of all available AWS regions
+data "aws_regions" "available" {
+  # Optional: filter to only enabled regions
+  all_regions = false
+}
 
 data "aws_availability_zones" "available" {
+  # https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/availability_zones
   state = "available"
 }
 
 # aws ec2 describe-images --region us-east-2 --filters "Name=name, Values=al2023-ami-2023*"
 data "aws_ami" "amazon_linux_2023_x64" {
+  # https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/ami 
   most_recent = true
   owners      = ["amazon"]
   filter {
@@ -49,7 +56,20 @@ locals {
   tags           = merge(var.resource_tags, local.required_tags)
   admin_username = "ec2-user"
   # create 6 subnets: 3 for public subnets, 3 for private subnets
-  subnet_list             = cidrsubnets(var.vpc_cidr, 3, 3, 3, 3, 3, 3)
+  # by adding 3 bytes, we create subnets with a /27 mask (32 - 3 = 27)
+  # each subnet will have 32 IP addresses (2^5 = 32) 
+  subnet_list = cidrsubnets(var.vpc_cidr, 3, 3, 3, 3, 3, 3)
+  # subnet_list is a list of strings
+  /*  Returns:
+  [
+    "192.168.7.0/27",     # string
+    "192.168.7.32/27",    # string
+    "192.168.7.64/27",    # string
+    "192.168.7.96/27",    # string
+    "192.168.7.128/27",   # string
+    "192.168.7.160/27"    # string
+  ]*/
+  # chunklist function divides a list into sublists of a specified size. it creates a list of lists.
   private_subnet_list     = chunklist(local.subnet_list, 3)[0]
   public_subnet_list      = chunklist(local.subnet_list, 3)[1]
   availability_zone_count = 3
@@ -58,7 +78,8 @@ locals {
 }
 
 locals {
-  #  depends_on = [aws_network_interface.crdb]
+  # depends_on = [aws_network_interface.crdb] 
+  # this is defined in the network.tf file
   ip_list     = join(" ", aws_network_interface.crdb[*].private_ip)
   join_string = (var.join_string != "" ? var.join_string : join(",", aws_network_interface.crdb[*].private_ip))
 }

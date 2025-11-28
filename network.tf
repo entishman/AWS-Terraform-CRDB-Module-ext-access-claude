@@ -16,8 +16,9 @@ resource "aws_internet_gateway" "igw" {
 resource "aws_subnet" "public_subnets" {
   count = 3
 
-  vpc_id                  = aws_vpc.main.id
-  availability_zone       = local.availability_zone_list[count.index]
+  vpc_id            = aws_vpc.main.id
+  availability_zone = local.availability_zone_list[count.index]
+  # public_subnet_list is defined in main.tf
   cidr_block              = local.public_subnet_list[count.index]
   map_public_ip_on_launch = true
   tags                    = merge(local.tags, { Name = "${var.owner}-${var.project_name}-public-sn" })

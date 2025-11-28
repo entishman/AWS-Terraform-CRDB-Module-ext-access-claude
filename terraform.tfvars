@@ -4,7 +4,7 @@ my_external_ip_address = "44.250.60.240" # REPLACE with the actual external EC2'
 
 aws_region_01          = "us-west-2"
 owner                  = "trs-sr---"
-project_name           = "trs-sr-demo---"
+project_name           = "trs-claude-"
 crdb_instance_key_name = "TRS-uswest2"
 vpc_cidr               = "192.168.7.0/24"
 

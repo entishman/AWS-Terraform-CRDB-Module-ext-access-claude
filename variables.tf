@@ -6,7 +6,8 @@ variable "install_enterprise_keys" {
   type        = string
   default     = "no"
   validation {
-    condition     = contains(["yes", "no"], var.install_enterprise_keys)
+    condition = contains(["yes", "no"], var.install_enterprise_keys)
+    # function: contains(list, value) - Returns: true if the value is in the list, false otherwise
     error_message = "Valid value for variable 'install_enterprise_keys' is : 'yes' or 'no'"
   }
 }
@@ -188,6 +189,7 @@ variable "crdb_store_volume_size" {
   type        = number
   default     = 8
 }
+# according to Claude: gp3 volumes allow you to configure IOPS and throughput independently from size, unlike gp2.
 variable "crdb_store_volume_iops" {
   description = "IOPS for gp3"
   type        = number
@@ -200,7 +202,7 @@ variable "crdb_store_volume_throughput" {
   default     = 125
 }
 variable "crdb_instance_key_name" {
-  description = "The key name to use for the crdb instance -- this key must already exist"
+  description = "The key name to use for the crdb instance -- this key must already exist. this is defined in the .tfvars file"
   type        = string
   nullable    = false
 }
@@ -223,7 +225,7 @@ variable "crdb_wal_failover" {
 
 #  For single node clusters, leave this set to 'yes'!  
 variable "run_init" {
-  description = "'yes' or 'no' to include an HAProxy Instance"
+  description = "'yes' or 'no' to include an HAProxy Instance.  Claude: Whether to run cockroach init command after nodes start (required for multi-node clusters, should stay 'yes' even for single-node) Note: The description for run_init mentions HAProxy but that's a copy-paste error - it actually controls cluster initialization."
   type        = string
   default     = "yes"
   validation {
@@ -298,7 +300,7 @@ variable "systemd_restart_option" {
 # HA Proxy Instance Specifications
 # ----------------------------------------
 variable "include_ha_proxy" {
-  description = "'yes' or 'no' to include an HAProxy Instance"
+  description = "'yes' or 'no' to include an HAProxy Instance. re-defined in tfvars file"
   type        = string
   default     = "yes"
   validation {
@@ -308,7 +310,7 @@ variable "include_ha_proxy" {
 }
 
 variable "haproxy_instance_type" {
-  description = "HA Proxy Instance Type"
+  description = "HA Proxy Instance Type. re-defined in tfvars file"
   type        = string
   default     = "t3a.small"
 }

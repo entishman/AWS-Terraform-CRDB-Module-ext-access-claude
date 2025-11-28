@@ -1,6 +1,6 @@
 output "join_string" {
   description = "the CockroachDB private IP join string"
-  value = local.join_string
+  value       = local.join_string
 }
 
 # output "join_string_public" {
@@ -37,28 +37,35 @@ output "join_string" {
 
 output "subnets" {
   description = "Subnets"
-  value = local.subnet_list[*]
+  value       = local.subnet_list[*]
 }
 
 output "private_subnet_list" {
   description = "private subnets"
-  value = local.private_subnet_list
+  value       = local.private_subnet_list
 }
 
 output "public_subnet_list" {
   description = "public subnets"
-  value = local.public_subnet_list
+  value       = local.public_subnet_list
 }
 
 output "availability_zones" {
   description = "availability zones"
-  value = data.aws_availability_zones.available.names
+  value       = data.aws_availability_zones.available.names
 }
 
 output "availability_zone_list" {
   description = "availability zone list"
-  value = local.availability_zone_list
+  value       = local.availability_zone_list
 }
+
+#suggested by Claude to list all available regions
+output "region_names" {
+  description = "availability region list"
+  value       = data.aws_regions.available.names
+}
+
 
 output "network_interfaces" {
   description = "List of network interfaces"
@@ -73,22 +80,22 @@ output "vpc_id" {
 
 output "route_table_public_id" {
   description = "ID of the public route table"
-  value = aws_route_table.public_route_table.id
+  value       = aws_route_table.public_route_table.id
 }
 
 output "route_table_private_id" {
   description = "ID of the private route table"
-  value = aws_route_table.private_route_table.id
+  value       = aws_route_table.private_route_table.id
 }
 
 output "security_group_intra_node_id" {
   description = "ID of the security group allowing intra-node communication"
-  value = module.security-group-02.security_group_id
+  value       = module.security-group-02.security_group_id
 }
 
 output "security_group_external_access_id" {
   description = "ID of the security group allowing communication external to the VPC"
-  value = module.security-group-01.security_group_id
+  value       = module.security-group-01.security_group_id
 }
 
 # output "haproxy_ip" {
@@ -101,7 +108,7 @@ output "app_node_public_ip" {
   value = var.include_app == "yes" && var.create_ec2_instances == "yes" ? (
     # If count is 1, access the first (and only) instance in the list
     aws_instance.app[0].public_ip
-  ) : (
+    ) : (
     # If count is 0, return null (or an empty string)
     null
   )
