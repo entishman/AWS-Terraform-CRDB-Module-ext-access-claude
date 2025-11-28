@@ -6,15 +6,20 @@ resource "aws_vpc" "main" {
   enable_dns_hostnames = true
   enable_dns_support   = true
   tags                 = merge(local.tags, { Name = "${var.owner}-${var.project_name}-vpc" })
+  # region is defined in ~/.aws/config
+  # an ID is created automatically and can be referenced as main.id
 }
 
 resource "aws_internet_gateway" "igw" {
   vpc_id = aws_vpc.main.id
-  tags   = local.tags
+  # the IGW gets assigned the VPC via main.id
+  tags = local.tags
+  # region is defined in ~/.aws/config
 }
 
 resource "aws_subnet" "public_subnets" {
   count = 3
+  # 3 subnets are created
 
   vpc_id            = aws_vpc.main.id
   availability_zone = local.availability_zone_list[count.index]

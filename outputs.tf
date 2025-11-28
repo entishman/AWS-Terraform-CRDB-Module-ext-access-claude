@@ -57,7 +57,9 @@ output "availability_zones" {
 
 output "availability_zone_list" {
   description = "availability zone list"
-  value       = local.availability_zone_list
+  #value       = local.availability_zone_list
+  value = "here are my AZ's: ${join(", ", local.availability_zone_list[*])}"
+
 }
 
 #suggested by Claude to list all available regions
